@@ -325,31 +325,6 @@
       #btnSparkleHighlight, #btnSoundToggle { width: 32px; height: 32px; }
       #btnConnectModal { padding-left: 12px; padding-right: 12px; }
     }
-    /* Paras logo-appearing opening v3 — reference timing, logo visible through corner move — pink ground, hero spreads from behind logo (Atlas reel Dg5nR5HIrUt) */
-#parasVeil{position:fixed;inset:0;z-index:150;background:radial-gradient(65% 50% at 50% 46%,#FDEEF2 0%,#FFF7F8 70%)}
-#parasLoader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
-#parasLoader .glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(176,141,76,.22),transparent 65%);opacity:0;animation:pGlow .5s ease 0s forwards}
-@keyframes pGlow{to{opacity:1}}
-#parasLoader .lockup{position:relative;opacity:1;z-index:2;filter:drop-shadow(0 2px 10px rgba(255,255,255,.9)) drop-shadow(0 6px 22px rgba(142,30,79,.28));display:flex;flex-direction:column;align-items:center;gap:14px;will-change:transform,opacity}
-#parasLoader svg{width:min(46vw,210px);height:auto;overflow:visible}
-#parasLoader .ring{fill:none;stroke:#B08D4C;stroke-width:2.2;stroke-dasharray:660;stroke-dashoffset:660;animation:pDraw .5s cubic-bezier(.65,0,.35,1) 1.25s forwards}
-#parasLoader .rx{font-family:'Cormorant Garamond',Georgia,serif;font-size:88px;letter-spacing:2px;fill:rgba(142,30,79,0);stroke:#8E1E4F;stroke-width:1.1;stroke-dasharray:420;stroke-dashoffset:420;animation:pDraw .5s cubic-bezier(.65,0,.35,1) 1.3s forwards,pFill .5s ease 1.75s forwards}
-@keyframes pDraw{to{stroke-dashoffset:0}}
-@keyframes pFill{to{fill:#8E1E4F;stroke:rgba(176,141,76,0)}}
-#parasLoader .dot{fill:#8E1E4F;opacity:0;animation:pDot .3s ease forwards}
-@keyframes pDot{to{opacity:1}}
-#parasLoader .word{font-family:'Cormorant Garamond',Georgia,serif;color:#2B1420;font-size:clamp(19px,5.4vw,30px);letter-spacing:.32em;text-indent:.32em;white-space:nowrap;opacity:0;transform:translateY(14px);animation:pWord .5s cubic-bezier(.22,1,.36,1) 2.5s forwards}
-#parasLoader .tag{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:#8E1E4F;text-transform:uppercase;opacity:0;animation:pWord .5s ease 2.65s forwards}
-@keyframes pWord{to{opacity:1;transform:none}}
-body.p-opening main{position:relative;z-index:160;clip-path:circle(0% at 50% 46%)}
-body.p-opening.p-spread main{clip-path:circle(150% at 50% 46%);transition:clip-path .6s cubic-bezier(.76,0,.24,1)}
-#btnLogoHome .pill-rx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:9px;border:1.4px solid #B08D4C;border-radius:50%;font-family:'Cormorant Garamond',Georgia,serif;font-size:12px;letter-spacing:.04em;color:#8E1E4F;line-height:1;flex:none}
-#parasLoader .disc{fill:rgba(255,255,255,0);stroke:rgba(176,141,76,0);stroke-width:2;transition:fill .25s ease,stroke .25s ease}
-#parasLoader.p-travel .disc{fill:rgba(255,255,255,.96);stroke:#B08D4C}
-#parasLoader .word{padding:6px 18px;border-radius:999px;background:rgba(255,255,255,0);transition:background .25s ease,box-shadow .25s ease}
-#parasLoader.p-travel .word{background:rgba(255,255,255,.96);box-shadow:0 8px 28px rgba(142,30,79,.22)}
-#parasLoader.p-travel .tag{opacity:0!important;transition:opacity .2s ease}
-@media (prefers-reduced-motion:reduce){#parasLoader,#parasVeil{display:none}}
 </style>
 <style id="a11y-fix-2026-12-19">
 /* WCAG 2.2 AA fix pass 2026-12-19: visible keyboard focus on light + dark grounds */
@@ -363,11 +338,739 @@ input::placeholder{color:rgba(255,255,255,.72) !important;opacity:1}
 /* kinetic white text over imagery: strong shadow so bright photo areas cannot wash it out */
 #kineticFinestText,#kineticMakeYoursText{text-shadow:0 2px 18px rgba(0,0,0,.95),0 1px 4px rgba(0,0,0,.95)}
 </style>
+
+<style id="pnx-reveal-style">
+/* PNX JEWELS gold luxury logo reveal — applied 2026-12-22 from uploaded pnx_jewels_gold_luxury_logo_reveal.html (studio dock/scrubber stripped, animation exact) */
+#pnxReveal{position:fixed;inset:0;z-index:9999;background:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .7s cubic-bezier(.76,0,.24,1),opacity .7s ease}
+#pnxReveal.pnx-reveal-exit{transform:translateY(-100%);opacity:.98;pointer-events:none}
+#pnxReveal .pnx-reveal-stage{width:min(112vw,720px);flex:none;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+#pnxReveal .pnx-reveal-svg{width:100%;height:100%;overflow:visible}
+#pnxReveal .luxury-glyph{font-family:'Cinzel',Georgia,serif;font-weight:500;user-select:none}
+@media (prefers-reduced-motion:reduce){#pnxReveal{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen flex flex-col justify-between studio-backdrop">
-  <div id="parasVeil" aria-hidden="true"></div>
-  <div id="parasLoader" aria-hidden="true"><div class="glow"></div><div class="lockup" id="pLockup"><svg viewBox="0 0 220 220"><circle class="dot" cx="110" cy="18" r="2.2" style="animation-delay:0.50s"/><circle class="dot" cx="196" cy="64" r="2.2" style="animation-delay:0.61s"/><circle class="dot" cx="196" cy="156" r="2.2" style="animation-delay:0.71s"/><circle class="dot" cx="110" cy="202" r="2.2" style="animation-delay:0.82s"/><circle class="dot" cx="24" cy="156" r="2.2" style="animation-delay:0.93s"/><circle class="dot" cx="24" cy="64" r="2.2" style="animation-delay:1.04s"/><circle class="dot" cx="72" cy="128" r="2.2" style="animation-delay:1.14s"/><circle class="dot" cx="148" cy="128" r="2.2" style="animation-delay:1.25s"/><circle class="disc" cx="110" cy="110" r="104"/><circle class="ring" cx="110" cy="110" r="104"/><text class="rx" x="110" y="140" text-anchor="middle">RX</text></svg><div class="word">PARAS NX × HI GOLD</div><div class="tag">1 Gram Gold · Begum Bazar</div></div></div>
-  <script>(function(){var L=document.getElementById('parasLoader'),K=document.getElementById('pLockup'),V=document.getElementById('parasVeil');if(!L||!K)return;function cleanup(){document.body.classList.remove('p-opening','p-spread');document.documentElement.style.overflow='';if(V)V.remove();L.remove()}if(matchMedia('(prefers-reduced-motion: reduce)').matches){cleanup();return}document.body.classList.add('p-opening');document.documentElement.style.overflow='hidden';setTimeout(function(){L.classList.add('p-travel');var t=document.getElementById('btnLogoHome');if(t){var a=K.getBoundingClientRect(),b=t.getBoundingClientRect();K.style.transition='transform 1s cubic-bezier(.76,0,.24,1)';K.style.opacity='1';K.style.transform='translate('+(b.left+b.width/2-(a.left+a.width/2))+'px,'+(b.top+b.height/2-(a.top+a.height/2))+'px) scale(.38)'}},3250);setTimeout(function(){document.body.classList.add('p-spread')},3750);setTimeout(function(){K.style.transition='opacity .18s ease';K.style.opacity='0'},4270);setTimeout(cleanup,4480)})();</script>
+  <div id="pnxReveal" aria-hidden="true" title="Tap to skip"><div class="pnx-reveal-stage"><svg
+        id="pnx-stage-svg"
+        viewBox="0 0 1000 1000"
+        class="pnx-reveal-svg"
+        role="img"
+        aria-label="PNX JEWELS metallic gold luxury logo reveal animation"
+      >
+        <defs>
+          <!-- Rich Multi-Stop 24K Metallic Gold Gradient for Wordmark -->
+          <linearGradient id="pnx-gold-wordmark-grad" x1="120" y1="440" x2="880" y2="560" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8C6419" />
+            <stop offset="22%" stop-color="#C99E38" />
+            <stop offset="48%" stop-color="#F3DA8B" />
+            <stop offset="72%" stop-color="#B88A28" />
+            <stop offset="100%" stop-color="#7A5412" />
+          </linearGradient>
+
+          <!-- Sleek Horizontal Metallic Gold Gradient for Speed Lines, Chevron & Spear -->
+          <linearGradient id="pnx-gold-stroke-grad" x1="120" y1="500" x2="850" y2="500" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8C6419" />
+            <stop offset="30%" stop-color="#C99E38" />
+            <stop offset="55%" stop-color="#F3DA8B" />
+            <stop offset="80%" stop-color="#B88A28" />
+            <stop offset="100%" stop-color="#7A5412" />
+          </linearGradient>
+
+          <!-- Vertical Metallic Gold Gradient for Sweeping Bar -->
+          <linearGradient id="pnx-gold-bar-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8C6419" />
+            <stop offset="25%" stop-color="#C99E38" />
+            <stop offset="50%" stop-color="#F3DA8B" />
+            <stop offset="78%" stop-color="#B88A28" />
+            <stop offset="100%" stop-color="#7A5412" />
+          </linearGradient>
+
+          <!-- Moving Specular Metallic Sheen Gradient (animated via gradientTransform) -->
+          <linearGradient
+            id="pnx-gold-sheen-grad"
+            x1="0"
+            y1="440"
+            x2="240"
+            y2="560"
+            gradientUnits="userSpaceOnUse"
+            gradientTransform="translate(-300, 0)"
+          >
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0" />
+            <stop offset="35%" stop-color="#F3DA8B" stop-opacity="0.22" />
+            <stop offset="50%" stop-color="#FFFDF5" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#F3DA8B" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#FFFDF5" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Subtle Gold Pinpoint Glint Radial Gradient -->
+          <radialGradient id="pnx-gold-glint-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="1" />
+            <stop offset="35%" stop-color="#F3DA8B" stop-opacity="0.85" />
+            <stop offset="70%" stop-color="#C99E38" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#C99E38" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Synchronized Reveal Clip Path (right edge tracks sweeping vertical bar) -->
+          <clipPath id="pnx-wordmark-clip">
+            <rect id="pnx-clip-rect" x="0" y="0" width="0" height="1000" />
+          </clipPath>
+        </defs>
+
+        <!-- Hidden measurement text node for exact Cinzel cap-height & getExtentOfChar() -->
+        <text
+          id="pnx-measure-text"
+          class="luxury-glyph"
+          x="500"
+          y="500"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-size="88"
+          opacity="0"
+          pointer-events="none"
+        >PNX JEWELS</text>
+
+        <!-- Masked Letter-by-Letter Gold Wordmark Group -->
+        <g id="pnx-wordmark-clip-group" clip-path="url(#pnx-wordmark-clip)">
+          <g id="pnx-wordmark-letters"></g>
+          <!-- Specular Gold Sheen Overlay (exact duplicate letters filled with moving sheen) -->
+          <g id="pnx-wordmark-sheen-letters" opacity="0" pointer-events="none"></g>
+        </g>
+
+        <!-- Phase 2 & 3: Twin Tapered Gold Speed Lines & Chevron Convergence -->
+        <path id="pnx-twin-top" fill="url(#pnx-gold-stroke-grad)" d="" />
+        <path id="pnx-twin-bottom" fill="url(#pnx-gold-stroke-grad)" d="" />
+
+        <!-- Phase 3 & 4: Center Horizontal Rebound Gold Spear -->
+        <path id="pnx-center-spear" fill="url(#pnx-gold-stroke-grad)" d="" />
+
+        <!-- Phase 4, 5 & 6: Extruded & Sweeping Vertical Gold Bar -->
+        <rect id="pnx-sweep-bar" x="0" y="0" width="0" height="0" rx="1" fill="url(#pnx-gold-bar-grad)" opacity="0" />
+
+        <!-- End-of-Bar Pinpoint Glint (fades smoothly as bar tapers to a stop) -->
+        <g id="pnx-end-glint" opacity="0" pointer-events="none">
+          <circle id="pnx-glint-halo" cx="500" cy="500" r="14" fill="url(#pnx-gold-glint-grad)" />
+          <path id="pnx-glint-star" fill="#FFFDF5" d="" />
+        </g>
+      </svg></div></div>
+<script>
+(function(){
+  var overlay=document.getElementById('pnxReveal');
+  if(!overlay) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){overlay.remove();return;}
+  document.documentElement.style.overflow='hidden';
+  var DURATION=4.200, FPS=30, TOTAL_FRAMES=126, FRAME_STEP=1/FPS, SVG_NS='http://www.w3.org/2000/svg';
+  var state={t:0,isPlaying:true,isLooping:false,isScrubbing:false,lastTimestamp:null,word:'PNX JEWELS'};
+  var measureTextEl=document.getElementById('pnx-measure-text');
+  var wordmarkLettersEl=document.getElementById('pnx-wordmark-letters');
+  var wordmarkSheenLettersEl=document.getElementById('pnx-wordmark-sheen-letters');
+  var goldSheenGradEl=document.getElementById('pnx-gold-sheen-grad');
+  var clipRectEl=document.getElementById('pnx-clip-rect');
+  var twinTopEl=document.getElementById('pnx-twin-top');
+  var twinBottomEl=document.getElementById('pnx-twin-bottom');
+  var centerSpearEl=document.getElementById('pnx-center-spear');
+  var sweepBarEl=document.getElementById('pnx-sweep-bar');
+  var endGlintEl=document.getElementById('pnx-end-glint');
+  var glintHaloEl=document.getElementById('pnx-glint-halo');
+  var glintStarEl=document.getElementById('pnx-glint-star');
+// --- 1. Math & Easing Utilities ---
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function seg(t, t0, t1) {
+      return clamp01((t - t0) / (t1 - t0));
+    }
+
+    function easeOutCubic(x) {
+      const p = clamp01(x);
+      return 1 - Math.pow(1 - p, 3);
+    }
+
+    // High-order silky deceleration curve for the regal, slow luxury ending
+    function easeOutLuxury(x) {
+      const p = clamp01(x);
+      return 1 - Math.pow(1 - p, 4.25);
+    }
+
+    function easeInCubic(x) {
+      const p = clamp01(x);
+      return p * p * p;
+    }
+
+    function easeInOutQuad(x) {
+      const p = clamp01(x);
+      return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    }
+
+    function easeInOutSine(x) {
+      const p = clamp01(x);
+      return -(Math.cos(Math.PI * p) - 1) / 2;
+    }
+
+    /**
+     * Piecewise keyframe interpolator:
+     * keys: array of [timeInSeconds, value, optionalEaseFn]
+     */
+    function sampleKeyframes(t, keys) {
+      if (t <= keys[0][0]) return keys[0][1];
+      const last = keys[keys.length - 1];
+      if (t >= last[0]) return last[1];
+
+      for (let i = 0; i < keys.length - 1; i++) {
+        const [t0, v0] = keys[i];
+        const [t1, v1, easeFn] = keys[i + 1];
+        if (t >= t0 && t <= t1) {
+          const p = (t - t0) / (t1 - t0);
+          return lerp(v0, v1, easeFn ? easeFn(p) : p);
+        }
+      }
+      return last[1];
+    }
+
+    
+// Measured layout for the active wordmark
+    const layout = {
+      fontSize: 88,
+      midY: 500,
+      capTop: 468,
+      capBottom: 532,
+      capHeight: 64,
+      barBaseWidth: 10.5,
+      barSweepWidth: 6.2,
+      impactX: 138,
+      wordLeft: 130,
+      wordRight: 870,
+      // Array of { char, isSpace, finalCenterX, width, finalLeft, finalRight, el, sheenEl, revealT }
+      letters: [],
+    };
+
+    /**
+     * Dynamically measures Cinzel typography using getBBox() and getExtentOfChar()
+     * so the wordmark occupies ~74% of the 1000x1000 square stage with generous margins.
+     */
+    function buildWordmark(rawWord) {
+      const word = (rawWord || 'PNX JEWELS').trim().toUpperCase().slice(0, 16) || 'PNX JEWELS';
+      state.word = word;
+
+      wordmarkLettersEl.innerHTML = '';
+      wordmarkSheenLettersEl.innerHTML = '';
+      layout.letters = [];
+
+      // Step 1: Measure natural width at a reference font size (100px) with luxury tracking
+      const refFontSize = 100;
+      measureTextEl.setAttribute('font-size', refFontSize);
+      measureTextEl.setAttribute('letter-spacing', '0.14em');
+      measureTextEl.textContent = word;
+
+      let refWidth = word.length * 78;
+      let refHeight = 76;
+      try {
+        const box = measureTextEl.getBBox();
+        if (box.width > 10) refWidth = box.width;
+        if (box.height > 10) refHeight = box.height;
+      } catch (e) {}
+
+      // Target ~74% of the 1000px stage (740px) for PNX JEWELS; cap font size for short words
+      const targetWidth = 740;
+      let fontSize = Math.min(124, Math.max(54, Math.round(refFontSize * (targetWidth / refWidth))));
+      layout.fontSize = fontSize;
+
+      // Step 2: Re-measure exact glyph positions using getExtentOfChar() at final fontSize
+      measureTextEl.setAttribute('font-size', fontSize);
+      measureTextEl.setAttribute('letter-spacing', '0.14em');
+      measureTextEl.textContent = word;
+
+      let capHeight = fontSize * 0.72;
+      const charCenters = [];
+      const charWidths = [];
+
+      try {
+        const fullBox = measureTextEl.getBBox();
+        // Optical cap-height trim for Cinzel
+        capHeight = Math.max(38, fullBox.height * 0.76);
+
+        const fullMidX = fullBox.x + fullBox.width / 2;
+        const shiftToCenter = 500 - fullMidX;
+
+        for (let i = 0; i < word.length; i++) {
+          const ch = word[i];
+          if (ch === ' ') {
+            const spW = fontSize * 0.42;
+            const prevRight = i > 0 ? charCenters[i - 1] + charWidths[i - 1] / 2 : 500 - fullBox.width / 2;
+            charWidths.push(spW);
+            charCenters.push(prevRight + spW / 2);
+          } else {
+            const ext = measureTextEl.getExtentOfChar(i);
+            const w = ext.width > 1 ? ext.width : fontSize * 0.65;
+            const cx = ext.x + w / 2 + shiftToCenter;
+            charWidths.push(w);
+            charCenters.push(cx);
+          }
+        }
+      } catch (e) {
+        // Fallback uniform distribution
+        const step = Math.min(fontSize * 0.86, 740 / Math.max(1, word.length));
+        const startX = 500 - (step * (word.length - 1)) / 2;
+        for (let i = 0; i < word.length; i++) {
+          charWidths.push(word[i] === ' ' ? step * 0.5 : step * 0.72);
+          charCenters.push(startX + i * step);
+        }
+      }
+
+      layout.capHeight = capHeight;
+      layout.capTop = 500 - capHeight / 2;
+      layout.capBottom = 500 + capHeight / 2;
+      layout.barBaseWidth = Math.max(7.5, fontSize * 0.115);
+      layout.barSweepWidth = Math.max(4.5, fontSize * 0.068);
+
+      // Compute exact wordmark left & right bounds
+      let minLeft = 1000;
+      let maxRight = 0;
+      for (let i = 0; i < word.length; i++) {
+        if (word[i] !== ' ') {
+          minLeft = Math.min(minLeft, charCenters[i] - charWidths[i] / 2);
+          maxRight = Math.max(maxRight, charCenters[i] + charWidths[i] / 2);
+        }
+      }
+      layout.wordLeft = minLeft;
+      layout.wordRight = maxRight;
+      layout.impactX = Math.max(96, minLeft - 4);
+
+      // Step 3: Create individual SVG <text> nodes (gold fill + specular sheen overlay)
+      for (let i = 0; i < word.length; i++) {
+        const ch = word[i];
+        const isSpace = ch === ' ';
+        let el = null;
+        let sheenEl = null;
+
+        if (!isSpace) {
+          el = document.createElementNS(SVG_NS, 'text');
+          el.setAttribute('class', 'luxury-glyph');
+          el.setAttribute('x', charCenters[i].toFixed(2));
+          el.setAttribute('y', '500');
+          el.setAttribute('text-anchor', 'middle');
+          el.setAttribute('dominant-baseline', 'central');
+          el.setAttribute('font-size', fontSize);
+          el.setAttribute('fill', 'url(#pnx-gold-wordmark-grad)');
+          el.textContent = ch;
+          wordmarkLettersEl.appendChild(el);
+
+          sheenEl = document.createElementNS(SVG_NS, 'text');
+          sheenEl.setAttribute('class', 'luxury-glyph');
+          sheenEl.setAttribute('x', charCenters[i].toFixed(2));
+          sheenEl.setAttribute('y', '500');
+          sheenEl.setAttribute('text-anchor', 'middle');
+          sheenEl.setAttribute('dominant-baseline', 'central');
+          sheenEl.setAttribute('font-size', fontSize);
+          sheenEl.setAttribute('fill', 'url(#pnx-gold-sheen-grad)');
+          sheenEl.textContent = ch;
+          wordmarkSheenLettersEl.appendChild(sheenEl);
+        }
+
+        layout.letters.push({
+          char: ch,
+          isSpace,
+          finalCenterX: charCenters[i],
+          width: charWidths[i],
+          finalLeft: charCenters[i] - charWidths[i] / 2,
+          finalRight: charCenters[i] + charWidths[i] / 2,
+          el,
+          sheenEl,
+          revealT: 1.183,
+        });
+      }
+
+      // Compute exact timestamp when the sweeping bar crosses each letter's center (for milestones & HUD)
+      computeLetterRevealTimes();
+    }
+
+    /**
+     * Optical centering slide & tracking settle during Phase 6 (1.183s – 2.850s):
+     * - Overall wordmark glides subtly leftward from dx = +90px down to 0px.
+     * - Letter-spacing tightens from +28% extra gap down to 0%.
+     * Both share the same silky high-order luxury ease-out so the end feels slow and regal.
+     */
+    function getAnimatedLetterCenter(letterIndex, t) {
+      const L = layout.letters[letterIndex];
+      const pSettle = easeOutLuxury(seg(t, 1.183, 2.850));
+      const dx = lerp(90, 0, pSettle);
+      const extraTrack = lerp(0.28, 0, pSettle);
+
+      const anchorX = layout.wordLeft;
+      const offsetFromAnchor = L.finalCenterX - anchorX;
+      return anchorX + offsetFromAnchor * (1 + extraTrack) + dx;
+    }
+
+    /**
+     * Returns the sweeping vertical bar X position during Phase 6 (1.183s – 2.850s).
+     * Uses easeOutLuxury (quintic/quartic deceleration) so the sweep is crisp across P-N-X-J-E-W
+     * and noticeably slows down across E-L-S to a poised stop just past the right edge of 'S'.
+     */
+    function getSweepBarX(t) {
+      const startX = layout.wordLeft + 88; // Just touching the leading edge of 'P' at t = 1.183s
+      const endX = layout.wordRight + 16;  // Poised just past the right edge of 'S'
+      const p = easeOutLuxury(seg(t, 1.183, 2.850));
+      return lerp(startX, endX, p);
+    }
+
+    /**
+     * Solves the exact timestamp when getSweepBarX(t) crosses each letter's animated center.
+     */
+    function computeLetterRevealTimes() {
+      for (let i = 0; i < layout.letters.length; i++) {
+        const L = layout.letters[i];
+        if (L.isSpace) continue;
+
+        let lo = 1.183;
+        let hi = 2.850;
+        for (let iter = 0; iter < 18; iter++) {
+          const mid = (lo + hi) * 0.5;
+          const barX = getSweepBarX(mid);
+          const charX = getAnimatedLetterCenter(i, mid);
+          if (barX < charX) {
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        L.revealT = (lo + hi) * 0.5;
+      }
+    }
+
+    
+// --- 4. Tapered Geometric Path Builders ---
+    function buildTaperedChevronWall(startX, bendX, apexX, ySide, midY, headDist, tailDist, headHalfW) {
+      if (headDist <= tailDist + 0.4) return '';
+
+      const seg1Len = Math.max(1, bendX - startX);
+      const dx2 = apexX - bendX;
+      const dy2 = midY - ySide;
+      const seg2Len = Math.hypot(dx2, dy2);
+      const totalLen = seg1Len + seg2Len;
+
+      const d0 = Math.max(0, Math.min(totalLen, tailDist));
+      const d1 = Math.max(0, Math.min(totalLen, headDist));
+      if (d1 <= d0 + 0.4) return '';
+
+      const steps = 18;
+      const upper = [];
+      const lower = [];
+
+      function sampleAt(d) {
+        if (d <= seg1Len) {
+          return { x: startX + d, y: ySide, nx: 0, ny: -1 };
+        }
+        const u = (d - seg1Len) / seg2Len;
+        return {
+          x: bendX + dx2 * u,
+          y: ySide + dy2 * u,
+          nx: -dy2 / seg2Len,
+          ny: dx2 / seg2Len,
+        };
+      }
+
+      for (let i = 0; i <= steps; i++) {
+        const frac = i / steps;
+        const d = lerp(d0, d1, frac);
+        const pt = sampleAt(d);
+        const hw = headHalfW * Math.pow(frac, 0.88);
+        upper.push(`${(pt.x + pt.nx * hw).toFixed(2)},${(pt.y + pt.ny * hw).toFixed(2)}`);
+        lower.unshift(`${(pt.x - pt.nx * hw).toFixed(2)},${(pt.y - pt.ny * hw).toFixed(2)}`);
+      }
+
+      return `M ${upper.join(' L ')} L ${lower.join(' L ')} Z`;
+    }
+
+    function buildLeftwardSpear(headX, tailX, midY, headHalfW) {
+      if (tailX <= headX + 0.4) return '';
+      return `M ${headX.toFixed(2)},${(midY - headHalfW).toFixed(2)} ` +
+             `L ${tailX.toFixed(2)},${midY.toFixed(2)} ` +
+             `L ${headX.toFixed(2)},${(midY + headHalfW).toFixed(2)} Z`;
+    }
+
+    function buildFourPointStar(cx, cy, outerR, innerR) {
+      const pts = [];
+      for (let i = 0; i < 8; i++) {
+        const angle = (i * Math.PI) / 4;
+        const r = i % 2 === 0 ? outerR : innerR;
+        pts.push(`${(cx + Math.cos(angle) * r).toFixed(2)},${(cy + Math.sin(angle) * r).toFixed(2)}`);
+      }
+      return `M ${pts.join(' L ')} Z`;
+    }
+
+    
+// --- 5. Master Deterministic Frame-Exact Renderer ---
+    function renderAtTime(t) {
+      const time = Math.max(0, Math.min(DURATION, t));
+      const { capTop, capBottom, capHeight, barBaseWidth, barSweepWidth, impactX } = layout;
+      const midY = 500;
+
+      let twinTopD = '';
+      let twinBotD = '';
+      let spearD = '';
+      let barX = 0;
+      let barW = barBaseWidth;
+      let barH = 0;
+      let barOpacity = 0;
+      let clipWidth = 0;
+      let sheenOpacity = 0;
+      let sheenTx = -300;
+      let glintOpacity = 0;
+      let glintX = layout.wordRight + 16;
+      let glintScale = 0;
+      let activePhase = 'Lead-In';
+
+      // Dynamic keyframe anchors scaled to the measured wordmark
+      const apexX = 832;
+      const launchTargetX = layout.wordLeft + 88;
+      const driftX = impactX - 6; // Subtle ~6px poised leftward anticipation drift
+
+      // =======================================================================
+      // PHASE 1: Blank Lead-In (0.000s – 0.083s)
+      // =======================================================================
+      if (time < 0.083) {
+        activePhase = 'Lead-In';
+      }
+
+      // =======================================================================
+      // PHASE 2 & 3A: Twin Tapered Gold Speed Lines & Chevron (0.083s – 0.483s)
+      // =======================================================================
+      if (time >= 0.083 && time <= 0.483) {
+        const startX = 458;
+        const bendX = 705;
+        const seg1Len = bendX - startX;
+        const seg2Len = Math.hypot(apexX - bendX, midY - capTop);
+        const totalLen = seg1Len + seg2Len;
+
+        let headDist = 0;
+        let tailDist = 0;
+        let headHalfW = 1.75;
+
+        if (time < 0.100) {
+          activePhase = 'Speed Lines';
+          const p = seg(time, 0.083, 0.100);
+          headDist = lerp(1.5, 4.5, p);
+          tailDist = 0;
+          headHalfW = lerp(1.0, 1.55, p);
+        } else if (time <= 0.317) {
+          activePhase = 'Speed Lines';
+          const p = easeInOutQuad(seg(time, 0.100, 0.317));
+          headDist = lerp(4.5, seg1Len, p);
+          tailDist = lerp(0, 18, easeInCubic(seg(time, 0.160, 0.317)));
+          headHalfW = lerp(1.55, 1.9, p);
+        } else if (time <= 0.367) {
+          activePhase = 'Chevron';
+          const p = easeOutCubic(seg(time, 0.317, 0.367));
+          headDist = seg1Len + seg2Len * p;
+          tailDist = lerp(18, 44, p);
+          headHalfW = 1.9;
+        } else {
+          activePhase = 'Chevron';
+          headDist = totalLen;
+          const pRetract = easeInCubic(seg(time, 0.383, 0.483));
+          tailDist = lerp(44, totalLen, pRetract);
+          headHalfW = lerp(1.9, 0.9, pRetract);
+        }
+
+        twinTopD = buildTaperedChevronWall(startX, bendX, apexX, capTop, midY, headDist, tailDist, headHalfW);
+        twinBotD = buildTaperedChevronWall(startX, bendX, apexX, capBottom, midY, headDist, tailDist, headHalfW);
+      }
+
+      // =======================================================================
+      // PHASE 3B & 4A: Center Horizontal Rebound Gold Spear (0.383s – 0.733s)
+      // =======================================================================
+      if (time >= 0.383 && time < 0.733) {
+        if (time >= 0.433 && time < 0.583) activePhase = 'Rebound';
+        const tipX = time <= 0.583
+          ? lerp(apexX, impactX + 18, easeOutCubic(seg(time, 0.383, 0.583)))
+          : lerp(impactX + 18, impactX, easeOutCubic(seg(time, 0.583, 0.733)));
+
+        const tailX = time <= 0.467
+          ? apexX
+          : lerp(apexX, impactX, easeInOutQuad(seg(time, 0.467, 0.733)));
+
+        const spearHalfW = time <= 0.583
+          ? lerp(1.5, 2.2, seg(time, 0.383, 0.583))
+          : lerp(2.2, 0.9, seg(time, 0.583, 0.733));
+
+        spearD = buildLeftwardSpear(tipX, tailX, midY, spearHalfW);
+      }
+
+      // =======================================================================
+      // PHASE 4 & 5: T-Bar Impact, Extrusion, Poised Drift & Launch (0.583s – 1.183s)
+      // =======================================================================
+      if (time >= 0.583 && time < 1.183) {
+        barOpacity = 1;
+        if (time < 0.733) {
+          activePhase = 'T-Impact';
+          const pImp = seg(time, 0.583, 0.733);
+          barX = lerp(impactX + 18, impactX, easeOutCubic(pImp));
+          // Slight luxury overshoot (103%) settling cleanly to exact capHeight
+          const hCurve = pImp < 0.78
+            ? lerp(0.05, 1.03, easeOutCubic(pImp / 0.78))
+            : lerp(1.03, 1.0, (pImp - 0.78) / 0.22);
+          barH = capHeight * hCurve;
+          barW = barBaseWidth;
+        } else if (time < 0.900) {
+          activePhase = 'Poised';
+          const pDrift = easeOutCubic(seg(time, 0.733, 0.850));
+          barX = lerp(impactX, driftX, pDrift);
+          barH = capHeight;
+          barW = barBaseWidth;
+        } else {
+          activePhase = 'Launch';
+          const pLaunch = easeInCubic(seg(time, 0.900, 1.183));
+          barX = lerp(driftX, launchTargetX, pLaunch);
+          barH = capHeight;
+          barW = lerp(barBaseWidth, barSweepWidth, easeInOutQuad(seg(time, 0.900, 1.183)));
+        }
+        clipWidth = 0;
+      }
+
+      // =======================================================================
+      // PHASE 6: Sweeping Per-Letter Reveal with Prominent Luxury Slowdown (1.183s – 2.850s)
+      // =======================================================================
+      if (time >= 1.183 && time < 2.850) {
+        barX = getSweepBarX(time);
+        barW = barSweepWidth;
+        clipWidth = Math.max(0, barX);
+
+        // Update animated letter positions (optical centering slide + tracking settle)
+        let currentLetter = '';
+        for (let i = 0; i < layout.letters.length; i++) {
+          const L = layout.letters[i];
+          if (L.isSpace) continue;
+          const animX = getAnimatedLetterCenter(i, time);
+          L.el.setAttribute('x', animX.toFixed(2));
+          L.sheenEl.setAttribute('x', animX.toFixed(2));
+          if (time >= L.revealT) {
+            currentLetter = L.char;
+          }
+        }
+        activePhase = currentLetter ? `Reveal · ${currentLetter}` : 'Sweep';
+
+        // End-of-Bar Resolution (2.42s – 2.85s):
+        // Bar tapers vertically from top & bottom into a tiny fading gold pinpoint/glint
+        if (time < 2.420) {
+          barH = capHeight;
+          barOpacity = 1;
+        } else {
+          const pTaper = easeInOutSine(seg(time, 2.420, 2.820));
+          barH = lerp(capHeight, 2, pTaper);
+          barW = lerp(barSweepWidth, 1.5, pTaper);
+          barOpacity = 1 - easeInCubic(seg(time, 2.620, 2.840));
+
+          // Delicate pinpoint glint peaks as the bar collapses into a point
+          const pGlint = seg(time, 2.580, 2.850);
+          glintX = barX;
+          glintOpacity = Math.sin(pGlint * Math.PI) * 0.92;
+          glintScale = lerp(0.5, 1.15, Math.sin(pGlint * Math.PI));
+        }
+
+        // Subtle metallic specular sheen glides across the wordmark as it decelerates to settle
+        if (time >= 2.100) {
+          const pSheen = easeInOutSine(seg(time, 2.100, 3.050));
+          sheenTx = lerp(layout.wordLeft - 260, layout.wordRight + 120, pSheen);
+          sheenOpacity = Math.sin(pSheen * Math.PI) * 0.85;
+        }
+      }
+
+      // =======================================================================
+      // PHASE 7: Clean Static Hold (2.850s – 4.200s)
+      // =======================================================================
+      if (time >= 2.850) {
+        activePhase = 'Hold';
+        clipWidth = 1000;
+        barOpacity = 0;
+
+        // Lock all letters to their exact final settled positions
+        for (let i = 0; i < layout.letters.length; i++) {
+          const L = layout.letters[i];
+          if (L.isSpace) continue;
+          L.el.setAttribute('x', L.finalCenterX.toFixed(2));
+          L.sheenEl.setAttribute('x', L.finalCenterX.toFixed(2));
+        }
+
+        // Finish the tail of the metallic specular sheen smoothly up to 3.05s
+        if (time <= 3.050) {
+          const pSheen = easeInOutSine(seg(time, 2.100, 3.050));
+          sheenTx = lerp(layout.wordLeft - 260, layout.wordRight + 120, pSheen);
+          sheenOpacity = Math.sin(pSheen * Math.PI) * 0.85;
+        }
+      }
+
+      // --- Apply SVG DOM Updates ---
+      twinTopEl.setAttribute('d', twinTopD);
+      twinBottomEl.setAttribute('d', twinBotD);
+      centerSpearEl.setAttribute('d', spearD);
+      clipRectEl.setAttribute('width', clipWidth.toFixed(2));
+
+      if (barOpacity > 0.001 && barH > 0.1) {
+        sweepBarEl.setAttribute('x', (barX - barW / 2).toFixed(2));
+        sweepBarEl.setAttribute('y', (midY - barH / 2).toFixed(2));
+        sweepBarEl.setAttribute('width', barW.toFixed(2));
+        sweepBarEl.setAttribute('height', barH.toFixed(2));
+        sweepBarEl.setAttribute('opacity', barOpacity.toFixed(3));
+      } else {
+        sweepBarEl.setAttribute('opacity', '0');
+      }
+
+      // Apply specular sheen overlay
+      if (sheenOpacity > 0.001) {
+        goldSheenGradEl.setAttribute('gradientTransform', `translate(${sheenTx.toFixed(2)}, 0)`);
+        wordmarkSheenLettersEl.setAttribute('opacity', sheenOpacity.toFixed(3));
+      } else {
+        wordmarkSheenLettersEl.setAttribute('opacity', '0');
+      }
+
+      // Apply pinpoint glint
+      if (glintOpacity > 0.001) {
+        endGlintEl.setAttribute('opacity', glintOpacity.toFixed(3));
+        glintHaloEl.setAttribute('cx', glintX.toFixed(2));
+        glintHaloEl.setAttribute('r', (11 * glintScale).toFixed(2));
+        glintStarEl.setAttribute('d', buildFourPointStar(glintX, midY, 9 * glintScale, 1.3 * glintScale));
+      } else {
+        endGlintEl.setAttribute('opacity', '0');
+      }
+
+    }
+
+    
+  var exited=false;
+  function exitReveal(){
+    if(exited) return; exited=true;
+    overlay.classList.add('pnx-reveal-exit');
+    document.documentElement.style.overflow='';
+    setTimeout(function(){overlay.remove();},750);
+  }
+  overlay.addEventListener('click',exitReveal);
+  function tick(ts){
+    if(exited) return;
+    if(state.lastTimestamp===null) state.lastTimestamp=ts;
+    var dt=Math.min(0.1,(ts-state.lastTimestamp)/1000);
+    state.lastTimestamp=ts;
+    state.t+=dt;
+    renderAtTime(Math.min(state.t,DURATION));
+    if(state.t>=3.45){exitReveal();return;}
+    requestAnimationFrame(tick);
+  }
+  function init(){
+    buildWordmark('PNX JEWELS');
+    renderAtTime(0);
+    requestAnimationFrame(tick);
+  }
+  var started=false;function startOnce(){if(started)return;started=true;init();}
+  if(document.fonts && document.fonts.load){Promise.race([document.fonts.load('500 88px Cinzel'),new Promise(function(r){setTimeout(r,700);})]).then(startOnce);} else startOnce();
+  // safety: never trap the page behind the preloader
+  setTimeout(exitReveal,6000);
+})();
+</script>
+
 
 
 
